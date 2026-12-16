@@ -231,3 +231,14 @@ h2::after{width:72px;background:linear-gradient(90deg,var(--red),var(--purple),v
 @media(prefers-reduced-motion:reduce){
   .ticker-track{flex-wrap:wrap;width:auto;justify-content:center}
 }
+
+/* Tüm sayfada hafif, yavaş değişen renkli zemin */
+html{background:var(--bg)}
+body{background:transparent}
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(130deg,#fff4f6,#f3efff,#eaf3ff,#fff1f4,#eefaff);background-size:400% 400%;animation:pagebg 26s ease-in-out infinite}
+@keyframes pagebg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+/* Giriş zemini yarı saydam: sayfa rengiyle bütünleşir */
+.hero{background:linear-gradient(120deg,rgba(255,245,246,.7),rgba(238,243,255,.7),rgba(255,240,243,.7),rgba(234,246,255,.7));background-size:300% 300%}
+/* Sadeleştirme: topluluk ikonlarının sallanması kapatıldı */
+.grid-list li::before{animation:none}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}}
