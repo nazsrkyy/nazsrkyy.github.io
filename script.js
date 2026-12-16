@@ -42,7 +42,7 @@ const io = new IntersectionObserver((entries) => {
     e.target.querySelectorAll('[data-count]').forEach(countUp);
     io.unobserve(e.target);
   });
-}, { threshold: 0.08 });
+}, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
 // Kart ve yetkinlik etiketleri için ayrı tetikleme
