@@ -1,5 +1,9 @@
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Kayan bant için içeriği çoğalt (kesintisiz döngü)
+const track = document.querySelector('.ticker-track');
+if (track && !reduced) track.innerHTML += track.innerHTML;
+
 // Kaydırma ilerleme çubuğu, zaman çizelgesi dolumu ve aktif menü
 const bar = document.querySelector('.progress');
 const tl = document.querySelector('.timeline');
